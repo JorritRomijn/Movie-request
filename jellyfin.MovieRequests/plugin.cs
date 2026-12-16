@@ -33,6 +33,8 @@ public class Plugin : BasePlugin<Configuration.PluginConfiguration>, IHasWebPage
             new PluginPageInfo
             {
                 Name = "movieRequests",
+                DisplayName = "Movie Requests",
+                EnableInMainMenu = true,
                 EmbeddedResourcePath =
                     $"{GetType().Namespace}.Web.movieRequests.html"
             }
