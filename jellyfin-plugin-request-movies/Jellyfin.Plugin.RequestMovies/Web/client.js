@@ -80,7 +80,7 @@
             '.rm-badge.available{background:#2e7d32;color:#fff}.rm-badge.failed,.rm-badge.declined{background:#b71c1c;color:#fff}',
             '.rm-badge.importPending,.rm-badge.partial{background:#ef6c00;color:#fff}',
             '.rm-actions{display:flex;flex-wrap:wrap;gap:.5em;align-items:center;margin-top:.3em}',
-            '.rm-btn{cursor:pointer;border:0;border-radius:.3em;padding:.5em .9em;font:inherit;background:#00a4dc;color:#fff}',
+            '.rm-btn{cursor:pointer;border:0;border-radius:.3em;padding:.5em .9em;min-height:44px;font:inherit;background:#00a4dc;color:#fff}',
             '.rm-btn.secondary{background:rgba(127,127,127,.35);color:inherit}',
             '.rm-btn[disabled]{opacity:.5;cursor:default}',
             '.rm-select,.rm-input{font:inherit;padding:.4em;border-radius:.3em;max-width:100%}',
@@ -89,13 +89,13 @@
             '.rm-seasons{display:flex;flex-direction:column;gap:.3em;margin:.5em 0}',
             '.rm-note{opacity:.8;font-size:.9em}.rm-msg{margin-top:.4em}.rm-msg.err{color:#ef5350}',
             '.rm-form{display:flex;flex-direction:column;gap:.5em;margin-top:.6em;max-width:28em}',
-            '.rm-text-page{position:fixed;inset:0;z-index:10000;overflow:auto;background:var(--theme-body-bg,#101010);padding:2em;box-sizing:border-box}',
+            '.rm-text-page{position:fixed;top:0;right:0;bottom:0;left:0;z-index:10000;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--theme-body-bg,#101010);padding:2em;box-sizing:border-box;padding-top:calc(2em + env(safe-area-inset-top,0px));padding-right:calc(2em + env(safe-area-inset-right,0px));padding-bottom:calc(2em + env(safe-area-inset-bottom,0px));padding-left:calc(2em + env(safe-area-inset-left,0px))}',
             '.rm-text-page-inner{max-width:52em;margin:0 auto}',
-            '.rm-text-header{display:flex;justify-content:space-between;align-items:center;gap:1em}',
+            '.rm-text-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1em}',
             '.rm-text-entry{padding:1em;margin:.75em 0;border-radius:.5em;background:rgba(127,127,127,.15)}',
             '.rm-text-entry-title{display:flex;align-items:center;flex-wrap:wrap;gap:.5em;font-size:1.15em;font-weight:600}',
             '.rm-text-entry-meta{opacity:.7;font-size:.9em;margin-top:.5em}',
-            '.rm-text-entry-actions{display:flex;align-items:center;gap:.6em;margin-top:.6em}',
+            '.rm-text-entry-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6em;margin-top:.6em}',
             '.rm-text-vote-count{min-width:5em}',
             '.rm-text-form{max-width:none;padding:1em 0}',
             '.rm-text-imdb{color:inherit}',
@@ -652,7 +652,7 @@
 
     // The season picker is also used on series detail pages.
     function renderSeasonPicker(box, mediaType, tmdbId, quality) {
-        box.textContent = 'Chargement…';
+        box.textContent = 'Loading...';
         call('GET', 'State', { mediaType: mediaType, tmdbId: tmdbId }).then(function (st) {
             box.textContent = '';
             var q = st.qualities.filter(function (x) { return x.id === quality; })[0] || st.qualities[0];
@@ -711,7 +711,7 @@
             if (!tmdb) { return; }
             var mediaType = ctx.item.Type === 'Series' ? 'tv' : 'movie';
             buildPanel(page, mediaType, parseInt(tmdb, 10), ctx.info);
-        }).catch(function () { /* l’interface native reste intacte en cas d’erreur */ });
+        }).catch(function () { /* Leave the native interface unchanged if this fails. */ });
     }
 
     function buildPanel(page, mediaType, tmdbId, info) {
