@@ -14,12 +14,14 @@
     let isAdministrator = false;
 
     function serverAddress() {
-        const address = window.ApiClient?.serverAddress?.() || window.location.origin;
+        const apiClient = window.ApiClient || window.parent?.ApiClient;
+        const address = apiClient?.serverAddress?.() || window.location.origin;
         return address.replace(/\/+$/, "");
     }
 
     function accessToken() {
-        return window.ApiClient?.accessToken?.() || "";
+        const apiClient = window.ApiClient || window.parent?.ApiClient;
+        return apiClient?.accessToken?.() || "";
     }
 
     async function api(path, options = {}) {

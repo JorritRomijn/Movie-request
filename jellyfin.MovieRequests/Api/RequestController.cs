@@ -3,7 +3,7 @@ using Jellyfin.MovieRequests.Models;
 using Jellyfin.MovieRequests.Services;
 using Microsoft.Extensions.Logging;
 using MediaBrowser.Controller.Library;
-using Jellyfin.Data.Entities;
+using Jellyfin.Database.Implementations.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -47,6 +47,20 @@ public sealed class RequestController : ControllerBase
     public IActionResult GetWebStylesheet()
     {
         return GetWebResource($"{WebResourcePrefix}movieRequests.css", "text/css; charset=utf-8");
+    }
+
+    [HttpGet("navigation.js")]
+    [Produces("text/javascript")]
+    public IActionResult GetNavigationScript()
+    {
+        return GetWebResource($"{WebResourcePrefix}movieRequestsNavigation.js", "text/javascript; charset=utf-8");
+    }
+
+    [HttpGet("page")]
+    [Produces("text/html")]
+    public IActionResult GetRequestPage()
+    {
+        return GetWebResource($"{WebResourcePrefix}movieRequests.html", "text/html; charset=utf-8");
     }
 
     [HttpGet("search")]
